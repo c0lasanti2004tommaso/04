@@ -276,7 +276,8 @@ const projects=[
    img:'tramonto02.jpg',
    desc:'<p>Archivio fotografico personale.</p>',
    photos:true,
-   gallery:['bubu02.jpg','colosseo.JPG','montagna.JPG','tonezza02.jpg','pant.JPG','alpini.jpg','follonica.JPG','Pissina_03.png','terme.JPG','pitigliano.JPG','ganna-horizontal.png','valencia-horizontal.png'],
+   gallery:['bubu02.jpg','colosseo.JPG','montagna.JPG','tonezza02.jpg','ganna-horizontal.png','pant.JPG','alpini.jpg','follonica.JPG','Pissina_03.png','terme.JPG','pitigliano.JPG','girasole.JPG','madrid.png','GAGA_02.jpg','monta.jpg','pisa.JPG','puglia.png','toscana.JPG','tramonto02.jpg','foto_profilo_02.jpg','valencia-horizontal.png'],
+   landscapePhotos:['ganna-horizontal.png','GAGA_02.jpg','valencia-horizontal.png'],
    meta:[{l:'Anno',v:'Dal 2024'},{l:'Tipo',v:'Foto'},{l:'Dispositivi',v:'Iphone, Mirrorless Camera'},{l:'Software',v:'Photoshop, Lightroom'}],
    tags:['Paesaggio','Natura','Città','Viaggio']},
   {id:6,title:'look development',subtitle:'Rendering finale',cat:'3D · lighting',num:'007',
@@ -346,7 +347,7 @@ function loadProject(id){
   gal.classList.toggle('has-shorts',Boolean(p.shorts));
   gal.classList.toggle('has-media',Boolean(p.media));
   gal.classList.toggle('has-photos',Boolean(p.photos));
-  gal.innerHTML=p.photos ? p.gallery.map((g,i)=>`<button type="button" class="photo-card ${g.includes('-horizontal')?'photo-wide':''}" aria-label="Apri foto ${i+1} a schermo intero"><img src="${g}" alt="Fotografia ${i+1}" loading="lazy"></button>`).join('') : p.media ? p.media.map((v,i)=>{
+  gal.innerHTML=p.photos ? p.gallery.map((g,i)=>`<button type="button" class="photo-card ${p.landscapePhotos.includes(g)?'photo-wide':''}" aria-label="Apri foto ${i+1} a schermo intero"><img src="${g}" alt="Fotografia ${i+1}" loading="lazy"></button>`).join('') : p.media ? p.media.map((v,i)=>{
     const title=v.short ? 'Short · 0'+(i+1) : 'Mouvers · '+String(i-2).padStart(2,'0');
     const url=v.short ? 'https://www.youtube.com/shorts/'+v.id : 'https://www.youtube.com/watch?v='+v.id+(v.time?'&amp;t='+v.time+'s':'')+'&amp;autoplay=1';
     return `<a class="video-cover ${v.short?'media-short':'media-wide'}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Guarda ${title} su YouTube (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="Copertina ${title}" width="${v.short?360:1280}" height="${v.short?640:720}" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">${title}</span><span class="video-cover-label">Guarda su YouTube</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>`;
