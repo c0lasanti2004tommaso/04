@@ -168,8 +168,14 @@ footer{background:var(--dark);border-top:1px solid var(--border-d);padding:28px 
 .photo-count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:white;background:rgba(0,0,0,.7);padding:6px 12px;border-radius:20px;font-size:12px;}
 
 .gallery.has-model-groups{display:block;}
-.model-section{padding:40px 0;border-top:1px solid var(--border-d);}
-.model-section:first-child{padding-top:0;border-top:0;}
+.model-section{padding:28px;margin-bottom:48px;border:1px solid rgba(255,255,255,.22);border-top:3px solid var(--warm);border-radius:12px;background:rgba(255,255,255,.025);}
+.model-section:last-child{margin-bottom:0;}
+.model-section .model-heading{padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.18);}
+.model-section .model-number{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;border:1px solid var(--warm);border-radius:50%;}
+.model-image{display:block;width:100%;padding:0;border:1px solid var(--border-d);border-radius:8px;overflow:hidden;background:var(--dark2);cursor:zoom-in;}
+.model-image:hover{border-color:var(--warm);}
+.model-image:focus-visible{outline:3px solid var(--warm);outline-offset:3px;}
+@media(max-width:600px){.model-section{padding:16px;margin-bottom:32px;}}
 .model-heading{display:flex;align-items:baseline;gap:14px;margin-bottom:24px;}
 .model-number{font-size:11px;letter-spacing:.14em;color:var(--warm);}
 .model-heading h3{margin:0;font-family:var(--font-head);font-size:32px;text-transform:uppercase;}
@@ -368,7 +374,7 @@ function loadProject(id){
   gal.classList.toggle('has-media',Boolean(p.media));
   gal.classList.toggle('has-photos',Boolean(p.photos));
   gal.classList.toggle('has-model-groups',Boolean(p.modelGroups));
-  gal.innerHTML=p.modelGroups ? p.modelGroups.map((g,i)=>`<section class="model-section" aria-labelledby="model-heading-${i}"><header class="model-heading"><span class="model-number">0${i+1}</span><h3 id="model-heading-${i}">${g.title}</h3></header><figure class="model-reference"><span class="model-label">Punto di partenza · ${g.kind}</span><img src="${g.ref}" alt="${g.kind} di partenza: ${g.title}" loading="lazy"><figcaption>${g.text}</figcaption></figure><span class="model-label">Modellazione 3D · Viste e dettagli</span><div class="model-results">${g.images.map((img,j)=>`<img src="${img}" alt="${g.title}: modello 3D, vista ${j+1}" loading="lazy">`).join('')}</div></section>`).join('') : p.photos ? p.gallery.map((g,i)=>`<button type="button" class="photo-card" data-full="${g}" aria-label="Apri foto ${i+1} a schermo intero"><img src="photo-thumbs/${g}.jpg" alt="Fotografia ${i+1}" width="360" height="360" decoding="async"></button>`).join('') : p.media ? p.media.map((v,i)=>{
+  gal.innerHTML=p.modelGroups ? p.modelGroups.map((g,i)=>`<section class="model-section" aria-labelledby="model-heading-${i}"><header class="model-heading"><span class="model-number">0${i+1}</span><h3 id="model-heading-${i}">${g.title}</h3></header><figure class="model-reference"><span class="model-label">Punto di partenza · ${g.kind}</span><img src="${g.ref}" alt="${g.kind} di partenza: ${g.title}" loading="lazy"><figcaption>${g.text}</figcaption></figure><span class="model-label">Modellazione 3D · Viste e dettagli</span><div class="model-results">${g.images.map((img,j)=>`<button class="model-image" type="button" data-full="${img}" aria-label="Apri ${g.title}, vista ${j+1} a schermo intero"><img src="${img}" alt="${g.title}: modello 3D, vista ${j+1}" loading="lazy"></button>`).join('')}</div></section>`).join('') : p.photos ? p.gallery.map((g,i)=>`<button type="button" class="photo-card" data-full="${g}" aria-label="Apri foto ${i+1} a schermo intero"><img src="photo-thumbs/${g}.jpg" alt="Fotografia ${i+1}" width="360" height="360" decoding="async"></button>`).join('') : p.media ? p.media.map((v,i)=>{
     const title=v.short ? 'Short · 0'+(i+1) : 'Mouvers · '+String(i-2).padStart(2,'0');
     const url=v.short ? 'https://www.youtube.com/shorts/'+v.id : 'https://www.youtube.com/watch?v='+v.id+(v.time?'&amp;t='+v.time+'s':'')+'&amp;autoplay=1';
     return `<a class="video-cover ${v.short?'media-short':'media-wide'}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Guarda ${title} su YouTube (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="Copertina ${title}" width="${v.short?360:1280}" height="${v.short?640:720}" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">${title}</span><span class="video-cover-label">Guarda su YouTube</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>`;
@@ -427,8 +433,8 @@ function showPhoto(index){
  photoViewer.querySelector('.photo-count').textContent=(index+1)+' / '+photoCards.length;
 }
 document.getElementById('proj-gallery').addEventListener('click',e=>{
- const card=e.target.closest('.photo-card');if(!card)return;
- photoTrigger=card;photoCards=Array.from(document.querySelectorAll('#proj-gallery .photo-card'));showPhoto(photoCards.indexOf(card));
+ const card=e.target.closest('.photo-card, .model-image');if(!card)return;
+ photoTrigger=card;photoCards=Array.from(document.querySelectorAll('#proj-gallery .photo-card, #proj-gallery .model-image'));showPhoto(photoCards.indexOf(card));
  photoViewer.showModal();document.documentElement.style.overflow='hidden';
 });
 previousPhoto.addEventListener('click',()=>showPhoto(photoIndex-1));
