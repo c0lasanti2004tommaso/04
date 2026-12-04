@@ -147,6 +147,19 @@ footer{background:var(--dark);border-top:1px solid var(--border-d);padding:28px 
 .video-cover-arrow{font-size:24px;color:var(--warm);}
 @media(max-width:600px){.video-cover-caption{padding:16px;}.video-play svg{width:54px;height:54px;padding:17px;}.video-project .nav-links{gap:14px;}.video-project .nav-cta{display:none;}}
 @media(prefers-reduced-motion:reduce){.video-cover,.gallery .video-cover img{transition:none;}}
+.gallery.has-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.photo-card{display:block;width:100%;padding:0;border:1px solid var(--border-d);border-radius:10px;overflow:hidden;background:var(--dark2);cursor:zoom-in;transition:border-color .25s,box-shadow .25s;}
+.photo-card:hover{border-color:var(--warm);box-shadow:0 16px 48px rgba(0,0,0,.3);}
+.photo-card:focus-visible{outline:3px solid var(--warm);outline-offset:4px;}
+.gallery .photo-card img{aspect-ratio:9/16;width:100%;height:auto;object-fit:cover;border-radius:0;filter:none;}
+.photo-card.photo-wide{grid-column:1/-1;}
+.gallery .photo-wide img{aspect-ratio:16/9;}
+#photo-viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(5,5,5,.98);}
+#photo-viewer::backdrop{background:#050505;}
+#photo-viewer[open]{display:flex;align-items:center;justify-content:center;}
+#photo-viewer img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;cursor:zoom-out;}
+.photo-close{position:absolute;top:16px;right:20px;padding:10px 16px;background:rgba(0,0,0,.7);color:white;border:1px solid #777;border-radius:24px;cursor:pointer;z-index:1;}
+@media(max-width:600px){.gallery.has-photos{gap:12px;}}
 </style>
 </head>
 <body>
@@ -262,7 +275,8 @@ const projects=[
   {id:5,title:'Photography',subtitle:'Scatti selezionati',cat:'Fotografia',num:'006',
    img:'tramonto02.jpg',
    desc:'<p>Archivio fotografico personale.</p>',
-   gallery:['bubu02.jpg','colosseo.JPG','montagna.JPG','tonezza02.jpg','pant.JPG',],
+   photos:true,
+   gallery:['bubu02.jpg','colosseo.JPG','montagna.JPG','tonezza02.jpg','pant.JPG','alpini.jpg','follonica.JPG','Pissina_03.png','terme.JPG','pitigliano.JPG','ganna-horizontal.png','valencia-horizontal.png'],
    meta:[{l:'Anno',v:'Dal 2024'},{l:'Tipo',v:'Foto'},{l:'Dispositivi',v:'Iphone, Mirrorless Camera'},{l:'Software',v:'Photoshop, Lightroom'}],
    tags:['Paesaggio','Natura','Città','Viaggio']},
   {id:6,title:'look development',subtitle:'Rendering finale',cat:'3D · lighting',num:'007',
@@ -331,7 +345,8 @@ function loadProject(id){
   gal.classList.toggle('has-video',Boolean(p.video));
   gal.classList.toggle('has-shorts',Boolean(p.shorts));
   gal.classList.toggle('has-media',Boolean(p.media));
-  gal.innerHTML=p.media ? p.media.map((v,i)=>{
+  gal.classList.toggle('has-photos',Boolean(p.photos));
+  gal.innerHTML=p.photos ? p.gallery.map((g,i)=>`<button type="button" class="photo-card ${g.includes('-horizontal')?'photo-wide':''}" aria-label="Apri foto ${i+1} a schermo intero"><img src="${g}" alt="Fotografia ${i+1}" loading="lazy"></button>`).join('') : p.media ? p.media.map((v,i)=>{
     const title=v.short ? 'Short · 0'+(i+1) : 'Mouvers · '+String(i-2).padStart(2,'0');
     const url=v.short ? 'https://www.youtube.com/shorts/'+v.id : 'https://www.youtube.com/watch?v='+v.id+(v.time?'&amp;t='+v.time+'s':'')+'&amp;autoplay=1';
     return `<a class="video-cover ${v.short?'media-short':'media-wide'}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Guarda ${title} su YouTube (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="Copertina ${title}" width="${v.short?360:1280}" height="${v.short?640:720}" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">${title}</span><span class="video-cover-label">Guarda su YouTube</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>`;
@@ -376,6 +391,18 @@ function navigateProject(dir){
 
 loadProject(currentId);
 window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+</script>
+<dialog id="photo-viewer" aria-label="Fotografia a schermo intero"><button class="photo-close" type="button">Chiudi</button><img alt=""></dialog>
+<script>
+const photoViewer=document.getElementById('photo-viewer');
+let photoTrigger=null;
+document.getElementById('proj-gallery').addEventListener('click',e=>{
+ const card=e.target.closest('.photo-card');if(!card)return;
+ photoTrigger=card;const source=card.querySelector('img');const full=photoViewer.querySelector('img');full.src=source.src;full.alt=source.alt;
+ photoViewer.showModal();document.documentElement.style.overflow='hidden';
+});
+photoViewer.addEventListener('click',()=>photoViewer.close());
+photoViewer.addEventListener('close',()=>{document.documentElement.style.overflow='';if(photoTrigger)photoTrigger.focus({preventScroll:true});});
 </script>
 </body>
 </html>
