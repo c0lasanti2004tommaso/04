@@ -167,6 +167,19 @@ footer{background:var(--dark);border-top:1px solid var(--border-d);padding:28px 
 .photo-nav:focus-visible,.photo-close:focus-visible{outline:2px solid var(--warm);outline-offset:3px;}
 .photo-count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:white;background:rgba(0,0,0,.7);padding:6px 12px;border-radius:20px;font-size:12px;}
 
+.gallery.has-model-groups{display:block;}
+.model-section{padding:40px 0;border-top:1px solid var(--border-d);}
+.model-section:first-child{padding-top:0;border-top:0;}
+.model-heading{display:flex;align-items:baseline;gap:14px;margin-bottom:24px;}
+.model-number{font-size:11px;letter-spacing:.14em;color:var(--warm);}
+.model-heading h3{margin:0;font-family:var(--font-head);font-size:32px;text-transform:uppercase;}
+.model-reference{margin:0 0 28px;padding:20px;border:1px solid var(--border-d);border-radius:10px;background:var(--dark2);}
+.model-label{display:block;margin-bottom:14px;color:var(--warm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;}
+.gallery .model-reference img{height:auto;max-height:380px;aspect-ratio:auto;object-fit:contain;filter:none;border-radius:4px;}
+.model-reference figcaption{font-size:14px;line-height:1.75;color:rgba(255,255,255,.65);margin-top:18px;}
+.model-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.gallery .model-results img{height:auto;aspect-ratio:3/2;object-fit:contain;background:var(--dark2);filter:none;border-radius:8px;}
+@media(max-width:600px){.model-reference{padding:14px;}.model-heading h3{font-size:28px;}.model-results{gap:8px;}}
 </style>
 </head>
 <body>
@@ -253,7 +266,7 @@ const projects=[
    gallery:[],
    meta:[{l:'Anno',v:'2025'},{l:'genere',v:'documentario'},{l:'Software',v:'Premiere, DaVinci'},{l:'Durata',v:'01:56 min'}],
    tags:['Editing','Sound Design','Color Grading','Storytelling']},
-  {id:1,title:'Modellazione 3D',subtitle:'scultura digitale',cat:'3D · CGI',num:'002',
+  {id:1,modelGroups:[{"title":"Sedia","kind":"Image plane","ref":"chair_image plane.png","text":"Sono partito da questo image plane per costruire la sedia in 3D, usando le viste come guida per forme e proporzioni.","images":["sedia01.jpg","sedia02.jpg","sedia03.jpg","sedia04.png"]},{"title":"Cucina","kind":"Reference","ref":"kitchen_reference.jpg","text":"Questa reference è il punto di partenza per la modellazione della cucina: dalla disposizione degli elementi alla costruzione degli arredi e dei dettagli della scena.","images":["cucina01.png","cucina07.png","cucina08.png","cucina09.png","cucina10.png","cucina11.png"]},{"title":"Moka","kind":"Image plane","ref":"moka_image plane.jpg","text":"Ho utilizzato questo image plane come guida per modellare la moka, ricostruendone il corpo, il manico e le proporzioni.","images":["moka01.jpg","moka02.png"]},{"title":"Spada laser","kind":"Reference","ref":"lightsaber_reference.png","text":"Sono partito da questa reference per ricostruire in 3D la spada laser, studiando le forme e i dettagli della sua impugnatura.","images":["sp01.png","sp02.png"]},{"title":"Cuffie","kind":"Reference","ref":"cuffie_refrence.jpg","text":"Questa immagine ha guidato la modellazione delle cuffie, dalla struttura dell’archetto alla forma dei padiglioni.","images":["cuffie01.jpg","cuffie02.jpg"]}],title:'Modellazione 3D',subtitle:'scultura digitale',cat:'3D · CGI',num:'002',
    img:'spadino03.jpg',
    desc:'<p>Progetti di modellazione 3D, realizzati seguendo image plane o reference.</p>',
    gallery:['sedia01.jpg','sedia02.jpg','sedia03.jpg','sedia04.png','cucina01.png','cucina07.png','cucina08.png','cucina09.png','cucina10.png','cucina11.png','moka01.jpg','moka02.png','sp01.png','sp02.png','cuffie01.jpg','cuffie02.jpg'],
@@ -354,7 +367,8 @@ function loadProject(id){
   gal.classList.toggle('has-shorts',Boolean(p.shorts));
   gal.classList.toggle('has-media',Boolean(p.media));
   gal.classList.toggle('has-photos',Boolean(p.photos));
-  gal.innerHTML=p.photos ? p.gallery.map((g,i)=>`<button type="button" class="photo-card" data-full="${g}" aria-label="Apri foto ${i+1} a schermo intero"><img src="photo-thumbs/${g}.jpg" alt="Fotografia ${i+1}" width="360" height="360" decoding="async"></button>`).join('') : p.media ? p.media.map((v,i)=>{
+  gal.classList.toggle('has-model-groups',Boolean(p.modelGroups));
+  gal.innerHTML=p.modelGroups ? p.modelGroups.map((g,i)=>`<section class="model-section" aria-labelledby="model-heading-${i}"><header class="model-heading"><span class="model-number">0${i+1}</span><h3 id="model-heading-${i}">${g.title}</h3></header><figure class="model-reference"><span class="model-label">Punto di partenza · ${g.kind}</span><img src="${g.ref}" alt="${g.kind} di partenza: ${g.title}" loading="lazy"><figcaption>${g.text}</figcaption></figure><span class="model-label">Modellazione 3D · Viste e dettagli</span><div class="model-results">${g.images.map((img,j)=>`<img src="${img}" alt="${g.title}: modello 3D, vista ${j+1}" loading="lazy">`).join('')}</div></section>`).join('') : p.photos ? p.gallery.map((g,i)=>`<button type="button" class="photo-card" data-full="${g}" aria-label="Apri foto ${i+1} a schermo intero"><img src="photo-thumbs/${g}.jpg" alt="Fotografia ${i+1}" width="360" height="360" decoding="async"></button>`).join('') : p.media ? p.media.map((v,i)=>{
     const title=v.short ? 'Short · 0'+(i+1) : 'Mouvers · '+String(i-2).padStart(2,'0');
     const url=v.short ? 'https://www.youtube.com/shorts/'+v.id : 'https://www.youtube.com/watch?v='+v.id+(v.time?'&amp;t='+v.time+'s':'')+'&amp;autoplay=1';
     return `<a class="video-cover ${v.short?'media-short':'media-wide'}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Guarda ${title} su YouTube (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="Copertina ${title}" width="${v.short?360:1280}" height="${v.short?640:720}" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">${title}</span><span class="video-cover-label">Guarda su YouTube</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>`;
