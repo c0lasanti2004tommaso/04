@@ -186,6 +186,7 @@ footer{background:var(--dark);border-top:1px solid var(--border-d);padding:28px 
 .model-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
 .gallery .model-results img{height:auto;aspect-ratio:3/2;object-fit:contain;background:var(--dark2);filter:none;border-radius:8px;}
 @media(max-width:600px){.model-reference{padding:14px;}.model-heading h3{font-size:28px;}.model-results{gap:8px;}}
+.gallery.has-media.media-two-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
 </style>
 </head>
 <body>
@@ -352,6 +353,14 @@ const projects=[
    gallery:[],
    meta:[{l:'Anno',v:'2025 - 2026'},{l:'Genere',v:'Presentazione macchinario e Mashup'},{l:'Software',v:'Premiere, After Effects, Audition, Photoshop'},{l:'Durata',v:'variabile'}],
    tags:['macchinari','montaggio','post-produzione','aziendale']},
+  {id:13,title:'Le Cose di Cri',subtitle:'Televendita e Social Media',cat:'Video',num:'014',
+   img:'le cose.jpeg',
+   desc:'<p>Realizzazione e montaggio di contenuti video per YouTube e social media, restyling del logo aziendale e progettazione delle infografiche per i video.</p>',
+   mediaColumns:2,
+   media:[{id:'CT8Qh3qcNPI'},{id:'CJ1S0zAJvQw',short:true},{id:'yHDNFYp3Om8',short:true}],
+   gallery:[],
+   meta:[{l:'Anno',v:'2026'},{l:'Genere',v:'Televendita e Social Media'},{l:'Software',v:'Premiere, Audition, Illustrator, Photoshop'},{l:'Durata',v:'variabile'}],
+   tags:['televendita','social media','montaggio','vestiti']},
 ];
 
 function getParam(key){return new URLSearchParams(location.search).get(key);}
@@ -373,6 +382,7 @@ function loadProject(id){
   gal.classList.toggle('has-video',Boolean(p.video));
   gal.classList.toggle('has-shorts',Boolean(p.shorts));
   gal.classList.toggle('has-media',Boolean(p.media || p.instagram));
+  gal.classList.toggle('media-two-columns',p.mediaColumns===2);
   gal.classList.toggle('has-photos',Boolean(p.photos));
   gal.classList.toggle('has-model-groups',Boolean(p.modelGroups));
   gal.innerHTML=p.instagram ? p.instagram.map((id,i)=>`<a class="video-cover media-short" href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener noreferrer" aria-label="Guarda Curesté, Reel ${i+1} su Instagram (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="cureste-${id}.jpg" alt="Copertina originale Curesté, Reel ${i+1}" width="360" height="640" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">Reel · 0${i+1}</span><span class="video-cover-label">Guarda su Instagram</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>`).join('') : p.modelGroups ? p.modelGroups.map((g,i)=>`<section class="model-section" aria-labelledby="model-heading-${i}"><header class="model-heading"><span class="model-number">0${i+1}</span><h3 id="model-heading-${i}">${g.title}</h3></header><figure class="model-reference"><span class="model-label">Punto di partenza · ${g.kind}</span><img src="${g.ref}" alt="${g.kind} di partenza: ${g.title}" loading="lazy"><figcaption>${g.text}</figcaption></figure><span class="model-label">Modellazione 3D · Viste e dettagli</span><div class="model-results">${g.images.map((img,j)=>`<button class="model-image" type="button" data-full="${img}" aria-label="Apri ${g.title}, vista ${j+1} a schermo intero"><img src="${img}" alt="${g.title}: modello 3D, vista ${j+1}" loading="lazy"></button>`).join('')}</div></section>`).join('') : p.photos ? p.gallery.map((g,i)=>`<button type="button" class="photo-card" data-full="${g}" aria-label="Apri foto ${i+1} a schermo intero"><img src="photo-thumbs/${g}.jpg" alt="Fotografia ${i+1}" width="360" height="360" decoding="async"></button>`).join('') : p.media ? p.media.map((v,i)=>{
