@@ -318,12 +318,13 @@ const projects=[
    gallery:['c2c.png','c2c02.png','c2c03.png','c2c04.png','incontro.png','up.png','stran02.png','lidl.png'],
    meta:[{l:'Anno',v:'2025 - 2026'},{l:'Tipo',v:'poster'},{l:'Software',v:'Illustrator, Photoshop, Canva'},{l:'Tipo',v:'design'}],
    tags:['Illustrator','Branding','Logo','advertise']},
-  {id:8,title:'teaser wtff7',subtitle:'montaggio',cat:'mashup',num:'009',
-   img:'trailer03.png',
-   desc: '<p>Teaser trailer della 7° edizione del <em>Working Title Film Festival</em>, costruito unendo frammenti di diversi film in un unico flusso visivo. Il montaggio sfrutta movimenti e transizioni per collegare le scene tra loro, creando ritmo e continuità e dando un’anticipazione dei progetti del festival.</p><p><a href="https://www.youtube.com/watch?v=OV01YYASqZg" target="_blank">https://www.youtube.com/watch?v=OV01YYASqZg</a></p>',
-   gallery:['trailer.png','trailer02.png','trailer04.png'],
-   meta:[{l:'Anno',v:'2024'},{l:'genere',v:'trailer'},{l:'Software',v:'Premiere'},{l:'durata',v:'01:35 min'}],
-   tags:['trailer','editing','festival','film']},
+  {id:8,title:'Curesté',subtitle:'Social Media',cat:'Video',num:'009',
+   img:'Cureste.jpg',
+   desc:'<p>Realizzazione di Reels per un centro estetico, pensati per presentare i vari trattamenti in modo chiaro e coinvolgente.</p>',
+   instagram:['DQ86U0wCKg0','DR1dZjCCIDi','DSW6kDziM_L'],
+   gallery:[],
+   meta:[{l:'Anno',v:'2025'},{l:'Genere',v:'Social Media'},{l:'Software',v:'Premiere, Audition, After Effects'},{l:'Durata',v:'variabile'}],
+   tags:['reels','estetica','editing','beauty']},
   {id:9,title:'ri-succo',subtitle:'Prodotto 3D',cat:'3D · Design',num:'010',
    img:'RI-SUCCO02.png',
    desc:'<p>Render di una scena per pubblicizzare una bevanda in lattina. Realizzazione del logo e successivamente applicazione di esso in un ambiente 3D con Texture e Lighting</p><p>Il focus era ottenere <em>una scena pulita e accattivante per la pubblicità</em>.</p>',
@@ -368,13 +369,13 @@ function loadProject(id){
 
   // gallery
   const gal=document.getElementById('proj-gallery');
-  document.body.classList.toggle('video-project',Boolean(p.video || p.shorts || p.media));
+  document.body.classList.toggle('video-project',Boolean(p.video || p.shorts || p.media || p.instagram));
   gal.classList.toggle('has-video',Boolean(p.video));
   gal.classList.toggle('has-shorts',Boolean(p.shorts));
-  gal.classList.toggle('has-media',Boolean(p.media));
+  gal.classList.toggle('has-media',Boolean(p.media || p.instagram));
   gal.classList.toggle('has-photos',Boolean(p.photos));
   gal.classList.toggle('has-model-groups',Boolean(p.modelGroups));
-  gal.innerHTML=p.modelGroups ? p.modelGroups.map((g,i)=>`<section class="model-section" aria-labelledby="model-heading-${i}"><header class="model-heading"><span class="model-number">0${i+1}</span><h3 id="model-heading-${i}">${g.title}</h3></header><figure class="model-reference"><span class="model-label">Punto di partenza · ${g.kind}</span><img src="${g.ref}" alt="${g.kind} di partenza: ${g.title}" loading="lazy"><figcaption>${g.text}</figcaption></figure><span class="model-label">Modellazione 3D · Viste e dettagli</span><div class="model-results">${g.images.map((img,j)=>`<button class="model-image" type="button" data-full="${img}" aria-label="Apri ${g.title}, vista ${j+1} a schermo intero"><img src="${img}" alt="${g.title}: modello 3D, vista ${j+1}" loading="lazy"></button>`).join('')}</div></section>`).join('') : p.photos ? p.gallery.map((g,i)=>`<button type="button" class="photo-card" data-full="${g}" aria-label="Apri foto ${i+1} a schermo intero"><img src="photo-thumbs/${g}.jpg" alt="Fotografia ${i+1}" width="360" height="360" decoding="async"></button>`).join('') : p.media ? p.media.map((v,i)=>{
+  gal.innerHTML=p.instagram ? p.instagram.map((id,i)=>`<a class="video-cover media-short" href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener noreferrer" aria-label="Guarda Curesté, Reel ${i+1} su Instagram (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="cureste-${id}.jpg" alt="Copertina originale Curesté, Reel ${i+1}" width="360" height="640" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">Reel · 0${i+1}</span><span class="video-cover-label">Guarda su Instagram</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>`).join('') : p.modelGroups ? p.modelGroups.map((g,i)=>`<section class="model-section" aria-labelledby="model-heading-${i}"><header class="model-heading"><span class="model-number">0${i+1}</span><h3 id="model-heading-${i}">${g.title}</h3></header><figure class="model-reference"><span class="model-label">Punto di partenza · ${g.kind}</span><img src="${g.ref}" alt="${g.kind} di partenza: ${g.title}" loading="lazy"><figcaption>${g.text}</figcaption></figure><span class="model-label">Modellazione 3D · Viste e dettagli</span><div class="model-results">${g.images.map((img,j)=>`<button class="model-image" type="button" data-full="${img}" aria-label="Apri ${g.title}, vista ${j+1} a schermo intero"><img src="${img}" alt="${g.title}: modello 3D, vista ${j+1}" loading="lazy"></button>`).join('')}</div></section>`).join('') : p.photos ? p.gallery.map((g,i)=>`<button type="button" class="photo-card" data-full="${g}" aria-label="Apri foto ${i+1} a schermo intero"><img src="photo-thumbs/${g}.jpg" alt="Fotografia ${i+1}" width="360" height="360" decoding="async"></button>`).join('') : p.media ? p.media.map((v,i)=>{
     const number=p.media.slice(0,i+1).filter(item=>Boolean(item.short)===Boolean(v.short)).length;
     const title=(v.short ? 'Short' : p.title)+' · '+String(number).padStart(2,'0');
     const url=v.short ? 'https://www.youtube.com/shorts/'+v.id : 'https://www.youtube.com/watch?v='+v.id+(v.time?'&amp;t='+v.time+'s':'')+'&amp;autoplay=1';
