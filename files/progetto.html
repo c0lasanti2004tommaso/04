@@ -291,13 +291,13 @@ const projects=[
    gallery:[],
    meta:[{l:'Anno',v:'2025 - 2026'},{l:'Tipo',v:'Motion Graphics'},{l:'Software',v:'After Effects, Illustrator, Premiere'},{l:'Stile',v:'Cartoon'}],
    tags:['After Effects','Motion','2D','Keyframe']},
-  {id:4,title:"The Weekend Tape",subtitle:"cortometraggio",cat:'Regia · Editing',num:'005',
-   img:'TWWT.jpg',
-   desc: '<p>Progetto audiovisivo che racconta un weekend apparentemente normale, destinato a trasformarsi in qualcosa di molto più inquietante. Tra riprese amatoriali, tensione e strani eventi, il confine tra realtà e finzione diventa sempre più sottile.</p>',
-   video:'tLqMfs87UEY',
+  {id:4,title:'Breva',subtitle:'Presentazione macchinario e Mashup',cat:'Video',num:'005',
+   img:'breva.jpg',
+   desc:"<p>Montaggio e post-produzione di shorts e video realizzati a partire dalle clip grezze fornite dall'azienda, con interventi di pulizia visiva e fotoritocco per rimuovere loghi estranei ed elementi di disturbo.</p>",
+   media:[{id:'JdbCyPPxss8'},{id:'-o2bVAc0qM0',short:true},{id:'aJeY0fI82TE',short:true},{id:'niVR3sC7oY0',short:true},{id:'bxRHdByJSo4',short:true},{id:'EMEyK1sDsAg',short:true}],
    gallery:[],
-   meta:[{l:'Anno',v:'2025 - 2026'},{l:'Genere',v:'mockumentary horror'},{l:'Software',v:'Premiere, After Effects, Audition'},{l:'Durata',v:'09:52 min'}],
-   tags:['Regia','Editing','Narrativa','Premiere']},
+   meta:[{l:'Anno',v:'2026'},{l:'Genere',v:'Presentazione macchinario e Mashup'},{l:'Software',v:'Premiere, After Effects, Audition, Photoshop'},{l:'Durata',v:'variabile'}],
+   tags:['fotoritocco','post-produzione','macchinari','mashup']},
   {id:5,title:'Photography',subtitle:'Scatti selezionati',cat:'Fotografia',num:'006',
    img:'tramonto02.jpg',
    desc:'<p>Archivio fotografico personale.</p>',
@@ -375,7 +375,8 @@ function loadProject(id){
   gal.classList.toggle('has-photos',Boolean(p.photos));
   gal.classList.toggle('has-model-groups',Boolean(p.modelGroups));
   gal.innerHTML=p.modelGroups ? p.modelGroups.map((g,i)=>`<section class="model-section" aria-labelledby="model-heading-${i}"><header class="model-heading"><span class="model-number">0${i+1}</span><h3 id="model-heading-${i}">${g.title}</h3></header><figure class="model-reference"><span class="model-label">Punto di partenza · ${g.kind}</span><img src="${g.ref}" alt="${g.kind} di partenza: ${g.title}" loading="lazy"><figcaption>${g.text}</figcaption></figure><span class="model-label">Modellazione 3D · Viste e dettagli</span><div class="model-results">${g.images.map((img,j)=>`<button class="model-image" type="button" data-full="${img}" aria-label="Apri ${g.title}, vista ${j+1} a schermo intero"><img src="${img}" alt="${g.title}: modello 3D, vista ${j+1}" loading="lazy"></button>`).join('')}</div></section>`).join('') : p.photos ? p.gallery.map((g,i)=>`<button type="button" class="photo-card" data-full="${g}" aria-label="Apri foto ${i+1} a schermo intero"><img src="photo-thumbs/${g}.jpg" alt="Fotografia ${i+1}" width="360" height="360" decoding="async"></button>`).join('') : p.media ? p.media.map((v,i)=>{
-    const title=v.short ? 'Short · 0'+(i+1) : 'Mouvers · '+String(i-2).padStart(2,'0');
+    const number=p.media.slice(0,i+1).filter(item=>Boolean(item.short)===Boolean(v.short)).length;
+    const title=(v.short ? 'Short' : p.title)+' · '+String(number).padStart(2,'0');
     const url=v.short ? 'https://www.youtube.com/shorts/'+v.id : 'https://www.youtube.com/watch?v='+v.id+(v.time?'&amp;t='+v.time+'s':'')+'&amp;autoplay=1';
     return `<a class="video-cover ${v.short?'media-short':'media-wide'}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Guarda ${title} su YouTube (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="Copertina ${title}" width="${v.short?360:1280}" height="${v.short?640:720}" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">${title}</span><span class="video-cover-label">Guarda su YouTube</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>`;
   }).join('') : p.shorts ? p.shorts.map((id,i)=>`<a class="video-cover" href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener noreferrer" aria-label="Guarda Animazione 2D ${i+1} su YouTube (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="Copertina animazione 2D ${i+1}" width="360" height="640" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">Animazione 2D · 0${i+1}</span><span class="video-cover-label">Guarda su YouTube</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>`).join('') : p.video ? `<a class="video-cover" href="https://www.youtube.com/watch?v=${p.video}&amp;autoplay=1" target="_blank" rel="noopener noreferrer" aria-label="Guarda ${p.title} su YouTube (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="https://i.ytimg.com/vi/${p.video}/maxresdefault.jpg" alt="Copertina del video ${p.title}" width="1280" height="720" loading="lazy" onerror="this.onerror=null;this.src='${p.img}'"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">${p.title}</span><span class="video-cover-label">${p.videoLabel || 'Guarda il cortometraggio su YouTube'}</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>` : p.gallery.map(g=>`<img src="${g}" alt="">`).join('');
