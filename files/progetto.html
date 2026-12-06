@@ -200,6 +200,15 @@ footer{background:var(--dark);border-top:1px solid var(--border-d);padding:28px 
 .gallery .brand-image img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;filter:none;border-radius:0;}
 .brand-grid figcaption{margin-top:9px;font-size:11px;line-height:1.5;color:rgba(255,255,255,.65);}
 @media(max-width:600px){.brand-section{padding:16px;}.brand-heading h3{font-size:24px;}}
+
+.video-source[hidden],.video-close[hidden]{display:none;}
+.video-launch{width:100%;padding:0;border:0;background:#000;color:inherit;cursor:pointer;}
+.video-launch:focus-visible{outline:3px solid var(--warm);outline-offset:-3px;}
+.video-cover-visual iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;}
+.video-cover.is-playing .video-cover-visual{background:#000;}
+.video-cover.is-instagram.is-playing .video-cover-visual{aspect-ratio:auto;height:660px;}
+.video-source{display:inline-block;margin-top:8px;color:var(--warm);font-size:11px;text-decoration:underline;}
+.video-close{border:1px solid var(--border-d);border-radius:20px;background:transparent;color:var(--white);padding:8px 12px;cursor:pointer;font:inherit;font-size:12px;}
 </style>
 </head>
 <body>
@@ -382,6 +391,45 @@ const projects=[
 function getParam(key){return new URLSearchParams(location.search).get(key);}
 let currentId=parseInt(getParam('id'))||0;
 
+
+// Load remote players only after an explicit click on a cover.
+function prepareVideoPlayers(gallery){
+  gallery.querySelectorAll('a.video-cover').forEach(link=>{
+    const url=new URL(link.href);
+    const instagram=url.hostname==='www.instagram.com';
+    const id=instagram?url.pathname.split('/')[2]:(url.searchParams.get('v')||url.pathname.split('/')[2]);
+    const card=document.createElement('article');
+    card.className=link.className+(instagram?' is-instagram':'');
+    card.innerHTML=link.innerHTML;
+    const visual=card.querySelector('.video-cover-visual');
+    const cover=visual.innerHTML;
+    const caption=card.querySelector('.video-cover-caption');
+    const title=card.querySelector('.video-cover-title').textContent;
+    card.querySelector('.video-cover-label').textContent='Riproduci qui';
+    card.querySelector('.video-cover-arrow')?.remove();
+    const source=document.createElement('a');source.className='video-source';
+    source.href=link.href;source.target='_blank';source.rel='noopener noreferrer';
+    source.textContent='Apri su '+(instagram?'Instagram':'YouTube');source.hidden=true;
+    caption.firstElementChild.append(source);
+    const close=document.createElement('button');close.type='button';close.className='video-close';close.textContent='Chiudi';close.hidden=true;caption.append(close);
+    function reset(){
+      card.classList.remove('is-playing');source.hidden=true;close.hidden=true;
+      visual.replaceChildren();const button=document.createElement('button');button.type='button';button.className='video-launch video-cover-visual';button.setAttribute('aria-label','Riproduci '+title+' in questa pagina');button.innerHTML=cover;visual.append(button);
+      button.addEventListener('click',()=>{
+        gallery.querySelectorAll('.video-cover.is-playing .video-close').forEach(b=>b.click());
+        const frame=document.createElement('iframe');frame.title=title+' — '+(instagram?'Instagram':'YouTube');
+        frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
+        frame.referrerPolicy='strict-origin-when-cross-origin';
+        const start=parseInt(url.searchParams.get('t')||'0',10)||0;
+        frame.src=instagram?'https://www.instagram.com/reel/'+id+'/embed/':'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0'+(start?'&start='+start:'');
+        visual.replaceChildren(frame);card.classList.add('is-playing');source.hidden=false;close.hidden=false;frame.focus();
+      });
+    }
+    close.addEventListener('click',()=>{reset();visual.querySelector('button').focus();});
+    reset();link.replaceWith(card);
+  });
+}
+
 function loadProject(id){
   const p=projects.find(x=>x.id===id)||projects[0];
   document.title=`${p.title} — Tommaso Colasanti`;
@@ -408,6 +456,8 @@ function loadProject(id){
     const url=v.short ? 'https://www.youtube.com/shorts/'+v.id : 'https://www.youtube.com/watch?v='+v.id+(v.time?'&amp;t='+v.time+'s':'')+'&amp;autoplay=1';
     return `<a class="video-cover ${v.short?'media-short':'media-wide'}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Guarda ${title} su YouTube (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="Copertina ${title}" width="${v.short?360:1280}" height="${v.short?640:720}" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">${title}</span><span class="video-cover-label">Guarda su YouTube</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>`;
   }).join('') : p.shorts ? p.shorts.map((id,i)=>`<a class="video-cover" href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener noreferrer" aria-label="Guarda Animazione 2D ${i+1} su YouTube (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="Copertina animazione 2D ${i+1}" width="360" height="640" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">Animazione 2D · 0${i+1}</span><span class="video-cover-label">Guarda su YouTube</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>`).join('') : p.video ? `<a class="video-cover" href="https://www.youtube.com/watch?v=${p.video}${p.videoTime ? "&amp;t="+p.videoTime+"s" : ""}&amp;autoplay=1" target="_blank" rel="noopener noreferrer" aria-label="Guarda ${p.title} su YouTube (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="https://i.ytimg.com/vi/${p.video}/maxresdefault.jpg" alt="Copertina del video ${p.title}" width="1280" height="720" loading="lazy" onerror="this.onerror=null;this.src='${p.img}'"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">${p.title}</span><span class="video-cover-label">${p.videoLabel || 'Guarda il cortometraggio su YouTube'}</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>` : p.gallery.map(g=>`<img src="${g}" alt="">`).join('');
+
+  prepareVideoPlayers(gal);
 
   // meta
   const metaBox=document.getElementById('proj-meta');
