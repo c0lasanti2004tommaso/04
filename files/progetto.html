@@ -430,10 +430,10 @@ function prepareVideoPlayers(gallery){
         frame.referrerPolicy='strict-origin-when-cross-origin';
         const start=parseInt(url.searchParams.get('t')||'0',10)||0;
         frame.src=instagram?'https://www.instagram.com/reel/'+id+'/embed/':'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0'+(start?'&start='+start:'');
-        visual.replaceChildren(frame);card.classList.add('is-playing');source.hidden=false;close.hidden=false;frame.focus();
+        visual.replaceChildren(frame);card.classList.add('is-playing');source.hidden=false;close.hidden=false;frame.focus({preventScroll:true});
       });
     }
-    close.addEventListener('click',()=>{reset();visual.querySelector('button').focus();});
+    close.addEventListener('click',()=>{reset();visual.querySelector('button').focus({preventScroll:true});});
     reset();link.replaceWith(card);
   });
 }
