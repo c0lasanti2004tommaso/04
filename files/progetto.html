@@ -92,8 +92,12 @@ nav.scrolled{padding:14px 56px;background:rgba(12,12,12,.9);backdrop-filter:blur
 .op-link:hover{opacity:.7;}
 
 /* horizontal scroll strip for other projects */
-.other-strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;}
-.other-strip::-webkit-scrollbar{display:none;}
+.other-strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:auto;scrollbar-color:var(--warm) var(--dark3);padding-bottom:18px;cursor:auto;}
+.other-strip::-webkit-scrollbar{height:12px;}
+.other-strip::-webkit-scrollbar-track{background:var(--dark3);border-radius:20px;}
+.other-strip::-webkit-scrollbar-thumb{background:var(--warm);border:3px solid var(--dark3);border-radius:20px;}
+.other-strip::-webkit-scrollbar-thumb:hover{background:var(--ink);}
+.other-strip:focus-visible{outline:2px solid var(--warm);outline-offset:6px;}
 .op-card{flex-shrink:0;width:280px;border-radius:4px;overflow:hidden;border:1px solid var(--border-d);cursor:pointer;scroll-snap-align:start;transition:transform .38s cubic-bezier(.25,.46,.45,.94);}
 .op-card:hover{transform:translateY(-6px);}
 .op-card img{width:100%;height:180px;object-fit:cover;display:block;filter:saturate(.55);transition:filter .4s,transform .6s;}
@@ -303,7 +307,7 @@ body:has(#nav:hover) #cur,body:has(#nav:hover) #cur-ring{visibility:hidden;}
     <h3 class="op-h3">ALTRI <em>progetti</em></h3>
     <a href="portfolio.html" class="op-link">Vedi tutti →</a>
   </div>
-  <div class="other-strip" id="otherStrip"></div>
+  <div class="other-strip" id="otherStrip" tabindex="0" role="region" aria-label="Altri progetti: scorri orizzontalmente per esplorarli"></div>
 </section>
 
 <footer>
