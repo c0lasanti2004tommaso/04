@@ -418,7 +418,7 @@ const projects=[
    meta:[{l:'Anno',v:'2025 - 2026'},{l:'Genere',v:'Presentazione macchinario e Mashup'},{l:'Software',v:'Premiere, After Effects, Audition, Photoshop'},{l:'Durata',v:'variabile'}],
    tags:['macchinari','montaggio','post-produzione','aziendale']},
   {id:13,title:'Le Cose di Cri',subtitle:'Televendita e Social Media',cat:'Video',num:'014',
-   img:'cri02.jpg',
+   img:'cri02.jpg',heroImg:'gonna.jpg',
    desc:'<p>Realizzazione e montaggio di contenuti video per YouTube e social media, restyling del logo aziendale e progettazione delle infografiche per i video.</p>',
    mediaColumns:2,
    media:[{id:'CT8Qh3qcNPI'},{id:'CJ1S0zAJvQw',short:true},{id:'yHDNFYp3Om8',short:true}],
@@ -472,7 +472,7 @@ function prepareVideoPlayers(gallery){
 function loadProject(id){
   const p=projects.find(x=>x.id===id)||projects[0];
   document.title=`${p.title} — Tommaso Colasanti`;
-  document.getElementById('proj-hero-img').src=p.img;
+  document.getElementById('proj-hero-img').src=p.heroImg||p.img;
   document.getElementById('hc-cat').textContent=p.cat;
   document.getElementById('hc-num').textContent=p.num;
   document.getElementById('proj-title').textContent=p.title;
