@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+<base href="/files/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Progetto — Tommaso Colasanti</title>
@@ -435,7 +436,17 @@ const projects=[
 ];
 
 function getParam(key){return new URLSearchParams(location.search).get(key);}
-let currentId=parseInt(getParam('id'))||0;
+const projectSlugs=["the-change","modellazione-3d","delibare","animazioni-2d","breva","photography","look-development","milan-games-week","cureste","ri-succo","gaga-vacation","upwords","mouvers","le-cose-di-cri","vibes"];
+function projectUrl(id){return '/progetti/'+projectSlugs[id]+'/';}
+function projectIdFromUrl(){
+ const slug=location.pathname.match(/^\/progetti\/([^/]+)\/?$/)?.[1];
+ const routeId=projectSlugs.indexOf(slug);
+ const legacyId=Number.parseInt(getParam('id'),10);
+ return routeId>=0?routeId:(projects.some(p=>p.id===legacyId)?legacyId:0);
+}
+let currentId=projectIdFromUrl();
+history.replaceState(null,'',projectUrl(currentId));
+window.addEventListener('popstate',()=>{currentId=projectIdFromUrl();loadProject(currentId);});
 
 
 // Native players are ready before the first tap; no custom play overlay.
@@ -513,7 +524,7 @@ function loadProject(id){
     const card=document.createElement('div');card.className='op-card';
     card.innerHTML=`<img src="${op.img}" alt="${op.title}">
       <div class="op-card-body"><p class="op-card-cat">${op.cat}</p><p class="op-card-title">${op.title}</p></div>`;
-    card.addEventListener('click',()=>{currentId=op.id;loadProject(op.id);history.pushState(null,'',`?id=${op.id}`);window.scrollTo({top:0,behavior:'smooth'});});
+    card.addEventListener('click',()=>{currentId=op.id;loadProject(op.id);history.pushState(null,'',projectUrl(op.id));window.scrollTo({top:0,behavior:'smooth'});});
     card.addEventListener('mouseenter',()=>document.body.classList.add('ch'));
     card.addEventListener('mouseleave',()=>document.body.classList.remove('ch'));
     strip.appendChild(card);
@@ -531,7 +542,7 @@ function navigateProject(dir){
   if(newIdx<0||newIdx>=projects.length)return;
   currentId=projects[newIdx].id;
   loadProject(currentId);
-  history.pushState(null,'',`?id=${currentId}`);
+  history.pushState(null,'',projectUrl(currentId));
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
