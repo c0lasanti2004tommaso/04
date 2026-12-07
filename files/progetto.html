@@ -419,7 +419,7 @@ function getParam(key){return new URLSearchParams(location.search).get(key);}
 let currentId=parseInt(getParam('id'))||0;
 
 
-// Load remote players only after an explicit click on a cover.
+// Native players are ready before the first tap; no custom play overlay.
 function prepareVideoPlayers(gallery){
   gallery.querySelectorAll('a.video-cover').forEach(link=>{
     const url=new URL(link.href);
@@ -429,31 +429,24 @@ function prepareVideoPlayers(gallery){
     card.className=link.className+(instagram?' is-instagram':'');
     card.innerHTML=link.innerHTML;
     const visual=card.querySelector('.video-cover-visual');
-    const cover=visual.innerHTML;
     const caption=card.querySelector('.video-cover-caption');
     const title=card.querySelector('.video-cover-title').textContent;
     card.querySelector('.video-cover-label').textContent='Riproduci qui';
     card.querySelector('.video-cover-arrow')?.remove();
     const source=document.createElement('a');source.className='video-source';
     source.href=link.href;source.target='_blank';source.rel='noopener noreferrer';
-    source.textContent='Apri su '+(instagram?'Instagram':'YouTube');source.hidden=true;
+    source.textContent='Apri su '+(instagram?'Instagram':'YouTube');
     caption.firstElementChild.append(source);
-    const close=document.createElement('button');close.type='button';close.className='video-close';close.textContent='Chiudi';close.hidden=true;caption.append(close);
-    function reset(){
-      card.classList.remove('is-playing');source.hidden=true;close.hidden=true;
-      visual.replaceChildren();const button=document.createElement('button');button.type='button';button.className='video-launch video-cover-visual';button.setAttribute('aria-label','Riproduci '+title+' in questa pagina');button.innerHTML=cover;visual.append(button);
-      button.addEventListener('click',()=>{
-        gallery.querySelectorAll('.video-cover.is-playing .video-close').forEach(b=>b.click());
-        const frame=document.createElement('iframe');frame.title=title+' — '+(instagram?'Instagram':'YouTube');
-        frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
-        frame.referrerPolicy='strict-origin-when-cross-origin';
-        const start=parseInt(url.searchParams.get('t')||'0',10)||0;
-        frame.src=instagram?'https://www.instagram.com/reel/'+id+'/embed/':'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0'+(start?'&start='+start:'');
-        visual.replaceChildren(frame);card.classList.add('is-playing');source.hidden=false;close.hidden=false;frame.focus({preventScroll:true});
-      });
-    }
-    close.addEventListener('click',()=>{reset();visual.querySelector('button').focus({preventScroll:true});});
-    reset();link.replaceWith(card);
+    const frame=document.createElement('iframe');
+    frame.title=title+' — '+(instagram?'Instagram':'YouTube');
+    frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen=true;frame.loading='lazy';
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    const time=url.searchParams.get('t')||'0';
+    const start=parseInt(time,10)||0;
+    frame.src=instagram?'https://www.instagram.com/reel/'+id+'/embed/':'https://www.youtube-nocookie.com/embed/'+id+'?playsinline=1&rel=0'+(start?'&start='+start:'');
+    visual.replaceChildren(frame);
+    link.replaceWith(card);
   });
 }
 
