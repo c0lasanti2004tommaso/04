@@ -361,6 +361,7 @@ const projects=[
    img:'breva.jpg',
    desc:"<p>Montaggio e post-produzione di Shorts e video a partire dalle clip grezze fornite dall'azienda, con interventi di pulizia visiva e fotoritocco per rimuovere loghi estranei ed elementi di disturbo, oltre alla realizzazione del logo animato.</p>",
    media:[{id:'JdbCyPPxss8'},{id:'-o2bVAc0qM0',short:true},{id:'aJeY0fI82TE',short:true},{id:'niVR3sC7oY0',short:true},{id:'bxRHdByJSo4',short:true},{id:'EMEyK1sDsAg',short:true}],
+   instagramReels:['DSaVmHNgPTg','DUP8fEsETcQ','DVTEU_QDZeq'],
    gallery:[],
    meta:[{l:'Anno',v:'2026'},{l:'Genere',v:'Presentazione macchinario e Mashup'},{l:'Software',v:'Premiere, After Effects, Audition, Photoshop'},{l:'Durata',v:'variabile'}],
    tags:['fotoritocco','post-produzione','macchinari','mashup']},
@@ -510,6 +511,13 @@ function loadProject(id){
     return `<a class="video-cover ${v.short?'media-short':'media-wide'}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Guarda ${title} su YouTube (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" alt="Copertina ${title}" width="${v.short?360:1280}" height="${v.short?640:720}" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">${title}</span><span class="video-cover-label">Guarda su YouTube</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>`;
   }).join('') : p.shorts ? p.shorts.map((id,i)=>`<a class="video-cover" href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener noreferrer" aria-label="Guarda Animazione 2D ${i+1} su YouTube (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="Copertina animazione 2D ${i+1}" width="360" height="640" loading="lazy"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">Animazione 2D · 0${i+1}</span><span class="video-cover-label">Guarda su YouTube</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>`).join('') : p.video ? `<a class="video-cover" href="https://www.youtube.com/watch?v=${p.video}${p.videoTime ? "&amp;t="+p.videoTime+"s" : ""}&amp;autoplay=1" target="_blank" rel="noopener noreferrer" aria-label="Guarda ${p.title} su YouTube (si apre in una nuova scheda)"><span class="video-cover-visual"><img src="https://i.ytimg.com/vi/${p.video}/maxresdefault.jpg" alt="Copertina del video ${p.title}" width="1280" height="720" loading="lazy" onerror="this.onerror=null;this.src='${p.img}'"><span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4v16l12-8z"/></svg></span></span><span class="video-cover-caption"><span><span class="video-cover-title">${p.title}</span><span class="video-cover-label">${p.videoLabel || 'Guarda il cortometraggio su YouTube'}</span></span><span class="video-cover-arrow" aria-hidden="true">↗</span></span></a>` : p.gallery.map(g=>`<img src="${g}" alt="">`).join('');
 
+  (p.instagramReels || []).forEach((id,i)=>{
+    const link=document.createElement('a');
+    link.className='video-cover media-short';
+    link.href='https://www.instagram.com/reel/'+id+'/';
+    link.innerHTML='<span class="video-cover-visual"></span><span class="video-cover-caption"><span><span class="video-cover-title">Reel Instagram · '+String(i+1).padStart(2,'0')+'</span><span class="video-cover-label">Riproduci qui</span></span></span>';
+    gal.appendChild(link);
+  });
   prepareVideoPlayers(gal);
 
   // meta
