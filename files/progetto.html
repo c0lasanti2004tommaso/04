@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Progetto — Tommaso Colasanti</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
@@ -253,6 +253,26 @@ nav,nav.scrolled{background:rgba(242,243,239,.97);border-color:rgba(32,44,39,.18
 body:has(#nav:hover) #cur,body:has(#nav:hover) #cur-ring{visibility:hidden;}
 @media(max-width:640px){#nav.project-header,#nav.project-header.scrolled{height:72px;padding:0 20px;gap:10px;}.project-header .project-name{display:none;}.project-header .project-monogram{font-size:26px;}.project-header .project-links{gap:16px;}.project-header .project-links a{font-size:12px;}.project-header .project-contact{padding:0 10px;border-radius:4px;}}
 @media(max-width:360px){.project-header .project-links{gap:10px;}.project-header .project-contact{padding:0 8px;}}
+
+/* Project visual alignment with the unified homepage; content and media unchanged. */
+:root{--font-head:'DM Sans',Arial,sans-serif;}
+html{cursor:auto;}
+#cur,#cur-ring{display:none;}
+body{-webkit-font-smoothing:antialiased;}
+::selection{background:#d6e2d4;color:var(--ink);}
+#proj-title{font-size:clamp(38px,5.6vw,76px);font-weight:500;line-height:1.08;letter-spacing:-.045em;overflow-wrap:break-word;}
+.pc-desc h3,.model-heading h3,.brand-heading h3{font-size:clamp(23px,2.4vw,32px);font-weight:500;line-height:1.2;letter-spacing:-.035em;text-transform:none;}
+.op-h3{font-size:clamp(30px,3.3vw,46px);font-weight:500;line-height:1.12;letter-spacing:-.045em;}
+.op-card-title,.video-cover-title{font-size:20px;font-weight:500;letter-spacing:-.025em;line-height:1.25;}
+.meta-row span{font-size:15px;font-weight:500;line-height:1.5;letter-spacing:0;}
+.pc-desc p{font-weight:400;}
+.ft-l{font-size:11px;letter-spacing:0;}
+.pnb{min-height:44px;border-radius:5px;font-size:11px;font-weight:500;letter-spacing:.04em;}
+.pnb:hover{background:#e2e8de;border-color:var(--warm);color:var(--warm);}
+.tag{border-radius:4px;font-weight:400;}
+#proj-content .pc-meta>a:hover{color:var(--warm)!important;}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cold);outline-offset:4px;}
+@media(max-width:640px){.proj-nav-btns{gap:8px;}.pnb{padding:8px 12px;}.video-cover-title{font-size:18px;}}
 </style>
 </head>
 <body>
