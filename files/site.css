@@ -45,5 +45,5 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:20px;pa
 
 /* Compact circular profile portrait. */
 .intro-grid>.intro-portrait{width:min(100%,320px);aspect-ratio:1;border-radius:50%;justify-self:center;align-self:center;border:1px solid var(--line);}
-.intro-portrait img{object-position:45% 30%;transform:scale(1.35);transform-origin:45% 40%;}
+.intro-portrait img{object-position:center 65%;}
 @media(max-width:640px){.intro-grid>.intro-portrait{width:220px;border-radius:50%;}}
