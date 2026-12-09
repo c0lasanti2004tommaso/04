@@ -42,3 +42,8 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:20px;pa
 .intro>.intro-copy .disciplines{grid-column:1/-1;margin-top:22px;}
 @media(min-width:641px) and (max-width:900px){.intro-grid h1{font-size:clamp(35px,5.1vw,46px);}.intro-grid .role{font-size:13px;margin-bottom:16px;}.intro-grid .text-link{margin-top:22px;}.intro-portrait{aspect-ratio:1;}}
 @media(max-width:640px){.intro-grid{grid-template-columns:1fr;gap:26px;margin-top:26px;}.intro-grid>.intro-heading{grid-column:1;grid-row:1;}.intro-grid h1{font-size:clamp(45px,11vw,64px);}.intro-grid>.intro-portrait{grid-column:1;grid-row:2;border-radius:6px;}.intro>.intro-copy{grid-template-columns:1fr;margin-top:26px;padding-top:24px;gap:16px;}.intro>.intro-copy .disciplines{margin-top:4px;}}
+
+/* Compact circular profile portrait. */
+.intro-grid>.intro-portrait{width:min(100%,320px);aspect-ratio:1;border-radius:50%;justify-self:center;align-self:center;border:1px solid var(--line);}
+.intro-portrait img{object-position:45% 30%;transform:scale(1.35);transform-origin:45% 40%;}
+@media(max-width:640px){.intro-grid>.intro-portrait{width:220px;border-radius:50%;}}
