@@ -47,3 +47,6 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:20px;pa
 .intro-grid>.intro-portrait{width:min(100%,320px);aspect-ratio:1;border-radius:50%;justify-self:center;align-self:center;border:1px solid var(--line);}
 .intro-portrait img{object-position:center 75%;transform:translateX(4%) scale(1.08);transform-origin:50% 65%;}
 @media(max-width:640px){.intro-grid>.intro-portrait{width:220px;border-radius:50%;}}
+
+.portrait-toggle{display:block;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent;overflow:hidden;cursor:pointer;touch-action:manipulation;}
+.portrait-toggle:focus-visible{outline:3px solid var(--green);outline-offset:-4px;}
